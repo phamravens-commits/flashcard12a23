@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Flashcard Học Tập</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="khung-chinh">
+        <h2>ỨNG DỤNG FLASHCARD THÔNG MINH</h2>
+        <p id="thong-ke">Đã thuộc: 0 / 3 thẻ</p>
+
+        <!-- Khu vực hiển thị thẻ học -->
+        <div id="the-hoc" class="the">
+            <span id="trang-thai-the" class="nhan">Chưa thuộc</span>
+            <p id="noi-dung-the">Đang tải...</p>
+            <small>(Bấm vào thẻ để lật)</small>
+        </div>
+
+        <!-- Các nút điều khiển chuyển thẻ -->
+        <div class="hang-nut">
+            <button id="nut-truoc">← Trước</button>
+            <span id="chi-so">1 / 3</span>
+            <button id="nut-sau">Sau →</button>
+        </div>
+
+        <!-- Các nút đánh dấu thông minh -->
+        <div class="hang-nut">
+            <button id="nut-da-thuoc" class="nut-xanh">✓ Đánh dấu đã thuộc</button>
+            <button id="nut-on-tap" class="nut-cam">↻ Tìm thẻ chưa thuộc</button>
+        </div>
+
+        <!-- Khu vực thêm thẻ mới -->
+        <div class="khu-vuc-them">
+            <h3>Thêm thẻ mới</h3>
+            <input type="text" id="nhap-mat-truoc" placeholder="Nhập từ vựng / câu hỏi...">
+            <input type="text" id="nhap-mat-sau" placeholder="Nhập nghĩa / đáp án...">
+            <button id="nut-them" class="nut-chinh">+ Thêm vào danh sách</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
