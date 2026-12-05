@@ -1,25 +1,34 @@
-// 1. Khởi tạo danh sách thẻ ban đầu (Mảng các đối tượng)
-let danhSachThe = [
-    { matTruoc: "Algorithm", matSau: "Thuật toán", daThuoc: false },
-    { matTruoc: "Database", matSau: "Cơ sở dữ liệu", daThuoc: false },
-    { matTruoc: "Công thức tính vận tốc", matSau: "v = s / t", daThuoc: true }
-];
+// 1. Khởi tạo danh sách thẻ rỗng (không có thẻ mẫu)
+let danhSachThe = [];
 
-let viTriHienTai = 0; // Chỉ số của thẻ đang xem
-let dangLat = false;  // false = mặt trước, true = mặt sau
+let viTriHienTai = 0;
+let dangLat = false;
 
-// 2. Lấy các phần tử HTML để điều khiển
+// 2. Lấy các phần tử HTML
 const theHoc = document.getElementById("the-hoc");
 const noiDungThe = document.getElementById("noi-dung-the");
 const trangThaiThe = document.getElementById("trang-thai-the");
+const goiYLat = document.getElementById("goi-y-lat");
 const chiSo = document.getElementById("chi-so");
 const thongKe = document.getElementById("thong-ke");
 
 // 3. Hàm hiển thị thẻ lên màn hình
 function hienThiThe() {
-    let the = danhSachThe[viTriHienTai];
+    // Nếu chưa có thẻ nào thì hiển thị khung trắng trống
+    if (danhSachThe.length == 0) {
+        noiDungThe.textContent = "";
+        theHoc.classList.remove("mat-sau");
+        trangThaiThe.style.display = "none";
+        goiYLat.textContent = "";
+        chiSo.textContent = "0 / 0";
+        capNhatThongKe();
+        return;
+    }
 
-    // Kiểm tra trạng thái mặt trước hay mặt sau
+    let the = danhSachThe[viTriHienTai];
+    trangThaiThe.style.display = "inline-block";
+    goiYLat.textContent = "(Bấm vào thẻ để lật)";
+
     if (dangLat == false) {
         noiDungThe.textContent = the.matTruoc;
         theHoc.classList.remove("mat-sau");
@@ -28,7 +37,6 @@ function hienThiThe() {
         theHoc.classList.add("mat-sau");
     }
 
-    // Cập nhật nhãn "Đã thuộc" / "Chưa thuộc"
     if (the.daThuoc == true) {
         trangThaiThe.textContent = "Đã thuộc";
         trangThaiThe.classList.add("da-thuoc");
@@ -37,12 +45,11 @@ function hienThiThe() {
         trangThaiThe.classList.remove("da-thuoc");
     }
 
-    // Cập nhật số thứ tự và thống kê
     chiSo.textContent = (viTriHienTai + 1) + " / " + danhSachThe.length;
     capNhatThongKe();
 }
 
-// 4. Hàm đếm số thẻ đã thuộc bằng vòng lặp for
+// 4. Hàm đếm số thẻ đã thuộc
 function capNhatThongKe() {
     let soTheDaThuoc = 0;
     for (let i = 0; i < danhSachThe.length; i++) {
@@ -55,50 +62,72 @@ function capNhatThongKe() {
 
 // 5. Bấm vào thẻ để lật
 theHoc.onclick = function () {
-    dangLat = !dangLat; // Đảo ngược giá trị true/false
+    if (danhSachThe.length == 0) return;
+    dangLat = !dangLat;
     hienThiThe();
 };
 
 // 6. Chuyển thẻ Trước / Sau
 document.getElementById("nut-sau").onclick = function () {
+    if (danhSachThe.length == 0) return;
     viTriHienTai++;
     if (viTriHienTai >= danhSachThe.length) {
-        viTriHienTai = 0; // Quay về thẻ đầu tiên
+        viTriHienTai = 0;
     }
     dangLat = false;
     hienThiThe();
 };
 
 document.getElementById("nut-truoc").onclick = function () {
+    if (danhSachThe.length == 0) return;
     viTriHienTai--;
     if (viTriHienTai < 0) {
-        viTriHienTai = danhSachThe.length - 1; // Nhảy về thẻ cuối cùng
+        viTriHienTai = danhSachThe.length - 1;
     }
     dangLat = false;
     hienThiThe();
 };
 
-// 7. Đánh dấu thẻ hiện tại là "Đã thuộc"
+// 7. Đánh dấu đã thuộc
 document.getElementById("nut-da-thuoc").onclick = function () {
+    if (danhSachThe.length == 0) return;
     danhSachThe[viTriHienTai].daThuoc = true;
     hienThiThe();
 };
 
-// 8. Tính năng thông minh: Tự động tìm thẻ chưa thuộc tiếp theo
+// 8. Tìm thẻ chưa thuộc tiếp theo
 document.getElementById("nut-on-tap").onclick = function () {
+    if (danhSachThe.length == 0) {
+        alert("Danh sách đang trống!");
+        return;
+    }
     for (let i = 1; i <= danhSachThe.length; i++) {
         let viTriTiepTheo = (viTriHienTai + i) % danhSachThe.length;
         if (danhSachThe[viTriTiepTheo].daThuoc == false) {
             viTriHienTai = viTriTiepTheo;
             dangLat = false;
             hienThiThe();
-            return; // Dừng vòng lặp ngay khi tìm thấy
+            return;
         }
     }
     alert("Chúc mừng! Bạn đã thuộc hết tất cả các thẻ!");
 };
 
-// 9. Thêm thẻ mới vào mảng
+// 9. Xóa tất cả thẻ
+document.getElementById("nut-xoa-tat-ca").onclick = function () {
+    if (danhSachThe.length == 0) {
+        alert("Danh sách hiện tại đang trống!");
+        return;
+    }
+    if (confirm("Bạn có chắc muốn xóa toàn bộ thẻ để tạo bộ mới không?")) {
+        danhSachThe = [];
+        viTriHienTai = 0;
+        dangLat = false;
+        hienThiThe();
+    }
+};
+
+// 10. Thêm thẻ mới
 document.getElementById("nut-them").onclick = function () {
     let matTruocMoi = document.getElementById("nhap-mat-truoc").value;
     let matSauMoi = document.getElementById("nhap-mat-sau").value;
@@ -108,20 +137,38 @@ document.getElementById("nut-them").onclick = function () {
         return;
     }
 
-    // Dùng hàm push() để thêm phần tử mới vào cuối mảng
     danhSachThe.push({
         matTruoc: matTruocMoi,
         matSau: matSauMoi,
         daThuoc: false
     });
 
-    // Xóa trống ô nhập và nhảy tới thẻ vừa tạo
     document.getElementById("nhap-mat-truoc").value = "";
     document.getElementById("nhap-mat-sau").value = "";
     viTriHienTai = danhSachThe.length - 1;
     dangLat = false;
     hienThiThe();
 };
+document.getElementById("form-khao-sat").onsubmit = function (event) {
+    event.preventDefault(); // Ngăn trang web tải lại khi bấm gửi
 
-// Khởi chạy lần đầu khi mở trang
+    let hoTen = document.getElementById("ho-ten").value;
+    let mucDo = document.getElementById("muc-do-huu-ich").value;
+    let giaoDien = document.querySelector('input[name="giao-dien"]:checked').value;
+    let loiGopY = document.getElementById("loi-gop-y").value;
+    let ketQua = document.getElementById("ket-qua-khao-sat");
+
+    if (hoTen == "") {
+        hoTen = "Người dùng ẩn danh";
+    }
+
+    ketQua.style.display = "block";
+    ketQua.innerHTML =
+        "<strong>Cảm ơn " + hoTen + " đã khảo sát!</strong><br>" +
+        "Mức độ hữu ích: " + mucDo + "<br>" +
+        "Giao diện điện thoại: " + giaoDien + "<br>" +
+        "Góp ý: " + (loiGopY == "" ? "Không có" : loiGopY);
+};
+
+// Khởi chạy lần đầu
 hienThiThe();

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flashcard Học Tập</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,32 +11,67 @@
         <h2>ỨNG DỤNG FLASHCARD THÔNG MINH</h2>
         <p id="thong-ke">Đã thuộc: 0 / 3 thẻ</p>
 
-        <!-- Khu vực hiển thị thẻ học -->
         <div id="the-hoc" class="the">
             <span id="trang-thai-the" class="nhan">Chưa thuộc</span>
             <p id="noi-dung-the">Đang tải...</p>
-            <small>(Bấm vào thẻ để lật)</small>
+            <small id="goi-y-lat">(Bấm vào thẻ để lật)</small>
         </div>
 
-        <!-- Các nút điều khiển chuyển thẻ -->
         <div class="hang-nut">
             <button id="nut-truoc">← Trước</button>
             <span id="chi-so">1 / 3</span>
             <button id="nut-sau">Sau →</button>
         </div>
 
-        <!-- Các nút đánh dấu thông minh -->
         <div class="hang-nut">
-            <button id="nut-da-thuoc" class="nut-xanh">✓ Đánh dấu đã thuộc</button>
-            <button id="nut-on-tap" class="nut-cam">↻ Tìm thẻ chưa thuộc</button>
+            <button id="nut-da-thuoc" class="nut-xanh">✓ Đã thuộc</button>
+            <button id="nut-on-tap" class="nut-cam">↻ Thẻ chưa thuộc</button>
         </div>
 
-        <!-- Khu vực thêm thẻ mới -->
+        <div class="hang-nut">
+            <button id="nut-xoa-tat-ca" class="nut-do">🗑️ Xóa tất cả thẻ</button>
+        </div>
+
         <div class="khu-vuc-them">
             <h3>Thêm thẻ mới</h3>
             <input type="text" id="nhap-mat-truoc" placeholder="Nhập từ vựng / câu hỏi...">
             <input type="text" id="nhap-mat-sau" placeholder="Nhập nghĩa / đáp án...">
             <button id="nut-them" class="nut-chinh">+ Thêm vào danh sách</button>
+        </div>
+		<div class="khu-vuc-khao-sat">
+            <h3>Form khảo sát người dùng</h3>
+            <form id="form-khao-sat">
+                <div class="cau-hoi">
+                    <label for="ho-ten">Họ và tên của bạn:</label>
+                    <input type="text" id="ho-ten" placeholder="Nhập họ tên...">
+                </div>
+
+                <div class="cau-hoi">
+                    <label for="muc-do-huu-ich">Mức độ hữu ích của web:</label>
+                    <select id="muc-do-huu-ich">
+                        <option value="Rất hữu ích">Rất hữu ích</option>
+                        <option value="Hữu ích">Hữu ích</option>
+                        <option value="Bình thường">Bình thường</option>
+                        <option value="Chưa hữu ích">Chưa hữu ích</option>
+                    </select>
+                </div>
+
+                <div class="cau-hoi">
+                    <label>Giao diện trên điện thoại có dễ nhìn không?</label>
+                    <div class="nhom-radio">
+                        <label><input type="radio" name="giao-dien" value="Có, rất dễ nhìn" checked> Có, rất dễ nhìn</label>
+                        <label><input type="radio" name="giao-dien" value="Cần cải thiện thêm"> Cần cải thiện thêm</label>
+                    </div>
+                </div>
+
+                <div class="cau-hoi">
+                    <label for="loi-gop-y">Lời góp ý thêm cho nhóm:</label>
+                    <textarea id="loi-gop-y" rows="3" placeholder="Nhập nhận xét hoặc góp ý..."></textarea>
+                </div>
+
+                <button type="submit" class="nut-tim">Gửi khảo sát</button>
+            </form>
+            <p id="ket-qua-khao-sat"></p>
         </div>
     </div>
 
