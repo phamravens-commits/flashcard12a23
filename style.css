@@ -207,3 +207,13 @@ select, textarea {
     font-size: 14px;
     display: none;
 }
+.anhnhom h3 {
+	font-size: 17px;
+	background-color: #B6DA9F;
+    color: white;
+}
+.anhnhom {
+	width: 100%;
+height: auto;
+display: block;
+}
